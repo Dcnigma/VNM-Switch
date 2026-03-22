@@ -1,0 +1,15 @@
+[
+  {
+    "bgImage": "/images/bg.png",
+    "text": "Welcome to the Visual Novel!",
+    "choices": ["Go left", "Go right"],
+    "nextScene": [1, 1]
+  },
+  {
+    "bgImage": "/images/bg2.png",
+    "text": "You chose a path.",
+    "choices": ["Restart", "Exit"],
+    "nextScene": [0, -1]
+  }
+]
+

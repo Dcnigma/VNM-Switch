@@ -1,0 +1,218 @@
+{
+  "items": [
+    { "id": "usb_drive", "name": "Encrypted USB Drive", "description": "Old data. Still useful." },
+    { "id": "access_badge", "name": "Cloned Badge", "description": "RFID accepted." },
+    { "id": "ssh_key", "name": "SSH Private Key", "description": "No passphrase." },
+    { "id": "root_shell", "name": "Root Shell", "description": "UID 0." }
+  ],
+  "pages": [
+    { "text": "The room is dark.\nToo quiet.", "bgImage": "images/room_dark.png", "choices": [{"text":"Sit up","nextPage":1}] },
+    { "text": "Your head aches.\nYou don’t remember sleeping.", "bgImage": "images/bed.png", "choices": [{"text":"Look around","nextPage":2}] },
+    { "text": "Monitors glow softly.\nThey were already on.", "bgImage": "images/monitors.png", "choices": [{"text":"Approach","nextPage":3},{"text":"Avoid them","nextPage":4}] },
+    { "text": "Terminal windows overlap.\nNothing is logged in.", "bgImage": "images/terminal_idle.png", "choices": [{"text":"Touch keyboard","nextPage":5}] },
+    { "text": "You step back.\nThe glow feels accusatory.", "bgImage": "images/shadowed_room.png", "choices": [{"text":"Sit down","nextPage":1}] },
+
+    { "text": "The cursor blinks.\nWaiting.", "bgImage": "images/cursor.png", "choices": [{"text":"Type","nextPage":6},{"text":"Wait","nextPage":7}] },
+    { "text": "Characters appear.\nYou don’t recall typing.", "bgImage": "images/ghost_input.png", "choices": [{"text":"Delete","nextPage":8}] },
+    { "text": "Time passes.\nNothing changes.", "bgImage": "images/idle.png", "choices": [{"text":"Panic","nextPage":9}] },
+    { "text": "The text vanishes.\nAs if erased.", "bgImage": "images/blank_terminal.png", "choices": [{"text":"Breathe","nextPage":10}] },
+
+    { "text": "Your chest tightens.\nHeartbeat loud.", "bgImage": "images/panic.png", "choices": [{"text":"Focus","nextPage":10},{"text":"Spiral","nextPage":11}] },
+    { "text": "Breathing slows.\nControl returns.", "bgImage": "images/breath.png", "choices": [{"text":"Look away","nextPage":12}] },
+    { "text": "Thoughts race.\nToo many possibilities.", "bgImage": "images/spiral.png", "choices": [{"text":"Let go","nextPage":13}] },
+
+    { "text": "Everything fades.\nWhite noise.", "bgImage": "images/white.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "A window hums nearby.\nCity sounds leak in.", "bgImage": "images/window.png", "choices": [{"text":"Look outside","nextPage":14}] },
+    { "text": "Neon lights flicker.\nSomeone might be watching.", "bgImage": "images/city.png", "choices": [{"text":"Scan crowd","nextPage":15},{"text":"Step back","nextPage":12}] },
+    { "text": "Faces blur together.\nNothing distinct.", "bgImage": "images/crowd.png", "choices": [{"text":"Keep watching","nextPage":16}] },
+
+    { "text": "You watch too long.\nParanoia sets in.", "bgImage": "images/paranoia.png", "choices": [{"text":"Pull away","nextPage":12},{"text":"Fixate","nextPage":17}] },
+    { "text": "A face looks back.\nIt feels personal.", "bgImage": "images/watcher.png", "choices": [{"text":"Run","nextPage":18}] },
+    { "text": "You trip.\nThe world spins.", "bgImage": "images/fall.png", "choices": [{"text":"Black out","nextPage":19}] },
+
+    { "text": "Cold floor.\nReality snaps back.", "bgImage": "images/floor_cold.png", "choices": [{"text":"Stand","nextPage":20}] },
+    { "text": "The desk waits.\nPatient.", "bgImage": "images/desk.png", "choices": [{"text":"Sit","nextPage":21}] },
+    { "text": "The terminal glows.\nUnforgiving.", "bgImage": "images/terminal.png", "choices": [{"text":"Engage","nextPage":22}] },
+
+    { "text": "A network icon pulses.\nUnsecured.", "bgImage": "images/network.png", "choices": [{"text":"Inspect","nextPage":23}] },
+    { "text": "Signals fill the screen.\nSome familiar.", "bgImage": "images/signals.png", "choices": [{"text":"Note names","nextPage":24},{"text":"Ignore","nextPage":25}] },
+    { "text": "You look away.\nOpportunity slips.", "bgImage": "images/turn_away.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "One SSID repeats.\nGHOSTCORP.", "bgImage": "images/ssid.png", "choices": [{"text":"Remember it","nextPage":26}] },
+    { "text": "The name lingers.\nFeels important.", "bgImage": "images/thought.png", "choices": [{"text":"Search it","nextPage":27}] },
+    { "text": "Results are shallow.\nMarketing lies.", "bgImage": "images/search.png", "choices": [{"text":"Dig deeper","nextPage":28},{"text":"Give up","nextPage":29}] },
+
+    { "text": "Hours vanish.\nNothing learned.", "bgImage": "images/time_pass.png", "choices": [{"text":"Restart","nextPage":0}] },
+    { "text": "Patterns emerge.\nHuman errors.", "bgImage": "images/patterns.png", "choices": [{"text":"Bookmark","nextPage":30}] },
+
+    { "text": "Names repeat.\nHabits visible.", "bgImage": "images/employees.png", "choices": [{"text":"Select one","nextPage":31}] },
+    { "text": "Late night posts.\nOversharing.", "bgImage": "images/profile.png", "choices": [{"text":"Observe","nextPage":32}] },
+    { "text": "Silence reveals more.\nRoutine exposed.", "bgImage": "images/night_posts.png", "choices": [{"text":"Take notes","nextPage":33}] },
+
+    { "text": "Attack surface grows.\nSlowly.", "bgImage": "images/notes.png", "choices": [{"text":"Prepare","nextPage":34}] },
+    { "text": "You feel calm.\nToo calm.", "bgImage": "images/calm.png", "choices": [{"text":"Proceed","nextPage":35},{"text":"Doubt","nextPage":36}] },
+    { "text": "Doubt paralyzes.\nMomentum lost.", "bgImage": "images/doubt.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "This is the edge.\nNo turning back.", "bgImage": "images/threshold.png", "choices": [{"text":"Continue","nextPage":50}] },
+
+    { "text": "The cursor waits.\nTarget acquired.", "bgImage": "images/terminal_focus.png", "choices": [{"text":"Begin recon","nextPage":51}] },
+
+    { "text": "Public data only.\nFor now.", "bgImage": "images/osint.png", "choices": [{"text":"Search breaches","nextPage":52},{"text":"Search employees","nextPage":53}] },
+    { "text": "Old leaks surface.\nPasswords reused.", "bgImage": "images/breach.png", "choices": [{"text":"Save data","nextPage":54,"itemForChoice":"usb_drive"}] },
+    { "text": "Linked profiles found.\nRoutine exposed.", "bgImage": "images/linkedin.png", "choices": [{"text":"Profile one","nextPage":55}] },
+
+    { "text": "Data saved locally.\nHandle carefully.", "bgImage": "images/usb.png", "choices": [{"text":"Continue","nextPage":56}] },
+    { "text": "IT support staff.\nOverworked.", "bgImage": "images/employee.png", "choices": [{"text":"Study habits","nextPage":56}] },
+
+    { "text": "Timing matters.\nLate night works.", "bgImage": "images/clock.png", "choices": [{"text":"Craft message","nextPage":57}] },
+    { "text": "Words feel right.\nAlmost.", "bgImage": "images/email.png", "choices": [{"text":"Send","nextPage":58},{"text":"Rewrite","nextPage":57}] },
+
+    { "text": "No response.\nYet.", "bgImage": "images/inbox.png", "choices": [{"text":"Wait","nextPage":59},{"text":"Push again","nextPage":60}] },
+    { "text": "A reply arrives.\nCasual tone.", "bgImage": "images/reply.png", "choices": [{"text":"Engage","nextPage":61}] },
+    { "text": "Too aggressive.\nSuspicion raised.", "bgImage": "images/warning.png", "choices": [{"text":"Abort","nextPage":62}] },
+
+    { "text": "Conversation flows.\nTrust building.", "bgImage": "images/chat.png", "choices": [{"text":"Ask favor","nextPage":63}] },
+    { "text": "You disengage.\nSafe.", "bgImage": "images/safe_exit.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "They hesitate.\nThen comply.", "bgImage": "images/hesitate.png", "choices": [{"text":"Receive file","nextPage":64}] },
+    { "text": "Credentials exposed.\nWeak security.", "bgImage": "images/credentials.png", "choices": [{"text":"Store key","nextPage":65,"itemForChoice":"ssh_key"}] },
+
+    { "text": "Access possible.\nNot guaranteed.", "bgImage": "images/access.png", "choices": [{"text":"Attempt login","nextPage":66}] },
+    { "text": "Key stored.\nNo passphrase.", "bgImage": "images/key_saved.png", "choices": [{"text":"Proceed","nextPage":66}] },
+
+    { "text": "Connection accepted.\nShell opens.", "bgImage": "images/shell.png", "choices": [{"text":"Enumerate","nextPage":67}] },
+    { "text": "Files look planted.\nToo neat.", "bgImage": "images/honeypot.png", "choices": [{"text":"Proceed anyway","nextPage":68},{"text":"Back out","nextPage":69}] },
+
+    { "text": "Alarm triggers.\nSession killed.", "bgImage": "images/alarm.png", "choices": [{"text":"Restart","nextPage":0}] },
+    { "text": "You disconnect.\nGood instinct.", "bgImage": "images/disconnect.png", "choices": [{"text":"Reassess","nextPage":70}] },
+
+    { "text": "Internal notes found.\nHidden path.", "bgImage": "images/notes_hidden.png", "choices": [{"text":"Follow it","nextPage":71}] },
+    { "text": "Another login vector.\nService account.", "bgImage": "images/service.png", "choices": [{"text":"Try it","nextPage":72}] },
+
+    { "text": "Access granted.\nDeeper inside.", "bgImage": "images/internal.png", "choices": [{"text":"Explore","nextPage":73}] },
+    { "text": "Permissions limited.\nFor now.", "bgImage": "images/limited.png", "choices": [{"text":"Enumerate more","nextPage":74}] },
+
+    { "text": "Scripts everywhere.\nSome misconfigured.", "bgImage": "images/scripts.png", "choices": [{"text":"Inspect one","nextPage":75}] },
+    { "text": "Writable by group.\nDangerous.", "bgImage": "images/writable.png", "choices": [{"text":"Modify","nextPage":76},{"text":"Ignore","nextPage":77}] },
+
+    { "text": "You hesitate.\nOpportunity fades.", "bgImage": "images/hesitation.png", "choices": [{"text":"Restart","nextPage":0}] },
+    { "text": "Change inserted.\nSilent.", "bgImage": "images/modify.png", "choices": [{"text":"Wait","nextPage":78}] },
+
+    { "text": "Task executes.\nPrivileges spike.", "bgImage": "images/execute.png", "choices": [{"text":"Check access","nextPage":79}] },
+    { "text": "UID changed.\nRoot?", "bgImage": "images/root_check.png", "choices": [{"text":"Confirm","nextPage":80}] },
+
+    { "text": "Shell unstable.\nTrap suspected.", "bgImage": "images/unstable.png", "choices": [{"text":"Persist","nextPage":81},{"text":"Abort","nextPage":82}] },
+    { "text": "You back out.\nSmart.", "bgImage": "images/abort.png", "choices": [{"text":"Re-enter safely","nextPage":83}] },
+
+    { "text": "The system bites back.\nCaught.", "bgImage": "images/caught.png", "choices": [{"text":"Restart","nextPage":0}] },
+    { "text": "Cleaner path found.\nLess noise.", "bgImage": "images/clean_path.png", "choices": [{"text":"Proceed","nextPage":84}] },
+
+    { "text": "Privileges escalate.\nNo alarms.", "bgImage": "images/privesc.png", "choices": [{"text":"Claim shell","nextPage":85,"itemForChoice":"root_shell"}] },
+    { "text": "Root access obtained.\nPower feels heavy.", "bgImage": "images/root.png", "choices": [{"text":"Continue","nextPage":86}] },
+
+    { "text": "Nothing celebrates.\nJust silence.", "bgImage": "images/silence.png", "choices": [{"text":"Explore core","nextPage":87}] },
+    { "text": "Logs everywhere.\nYour trail visible.", "bgImage": "images/logs.png", "choices": [{"text":"Clean logs","nextPage":88},{"text":"Ignore","nextPage":89}] },
+
+    { "text": "SOC notices gaps.\nToo late.", "bgImage": "images/soc.png", "choices": [{"text":"Restart","nextPage":0}] },
+    { "text": "Logs untouched.\nRisk remains.", "bgImage": "images/risk.png", "choices": [{"text":"Move fast","nextPage":90}] },
+
+    { "text": "Core systems ahead.\nNo safety net.", "bgImage": "images/core.png", "choices": [{"text":"Enter","nextPage":100}] },
+
+    { "text": "Core network breathes.\nYou are inside.", "bgImage": "images/core_entry.png", "choices": [{"text":"Map systems","nextPage":101}] },
+
+    { "text": "Segments sprawl.\nTrust boundaries thin.", "bgImage": "images/segments.png", "choices": [{"text":"Probe quietly","nextPage":102},{"text":"Move fast","nextPage":103}] },
+    { "text": "Low noise works.\nNothing reacts.", "bgImage": "images/quiet.png", "choices": [{"text":"Continue","nextPage":104}] },
+    { "text": "Traffic spikes.\nEyes open.", "bgImage": "images/spike.png", "choices": [{"text":"Freeze","nextPage":105}] },
+
+    { "text": "Stillness saves you.\nBarely.", "bgImage": "images/still.png", "choices": [{"text":"Proceed","nextPage":104}] },
+    { "text": "Internal mail server.\nUnpatched.", "bgImage": "images/mail.png", "choices": [{"text":"Inspect","nextPage":106}] },
+
+    { "text": "Messages archived.\nExecutives careless.", "bgImage": "images/mail_archive.png", "choices": [{"text":"Read samples","nextPage":107}] },
+    { "text": "Fraud discussed.\nCasually.", "bgImage": "images/fraud.png", "choices": [{"text":"Save evidence","nextPage":108},{"text":"Ignore","nextPage":109}] },
+
+    { "text": "You look away.\nIgnorance chosen.", "bgImage": "images/ignore.png", "choices": [{"text":"Move on","nextPage":110}] },
+    { "text": "Evidence copied.\nWeight added.", "bgImage": "images/evidence.png", "choices": [{"text":"Secure it","nextPage":110}] },
+
+    { "text": "Database cluster ahead.\nHeavily watched.", "bgImage": "images/database.png", "choices": [{"text":"Bypass","nextPage":111},{"text":"Enter","nextPage":112}] },
+    { "text": "You slip past.\nData untouched.", "bgImage": "images/bypass.png", "choices": [{"text":"Continue","nextPage":113}] },
+    { "text": "Queries logged.\nInterest raised.", "bgImage": "images/query.png", "choices": [{"text":"Abort","nextPage":114}] },
+
+    { "text": "Retreat successful.\nSuspicion lingers.", "bgImage": "images/retreat.png", "choices": [{"text":"Re-route","nextPage":113}] },
+    { "text": "Admin console found.\nOld firmware.", "bgImage": "images/admin_console.png", "choices": [{"text":"Exploit","nextPage":115}] },
+
+    { "text": "Access widens.\nNo alert.", "bgImage": "images/wide_access.png", "choices": [{"text":"Explore","nextPage":116}] },
+    { "text": "Employee surveillance.\nIllegal.", "bgImage": "images/surveillance.png", "choices": [{"text":"Collect proof","nextPage":117},{"text":"Close it","nextPage":118}] },
+
+    { "text": "You shut it down.\nSomeone else won’t.", "bgImage": "images/close.png", "choices": [{"text":"Move on","nextPage":119}] },
+    { "text": "Files secured.\nTruth hurts.", "bgImage": "images/proof.png", "choices": [{"text":"Decide later","nextPage":119}] },
+
+    { "text": "SOC chatter spikes.\nClock ticking.", "bgImage": "images/soc_active.png", "choices": [{"text":"Exfiltrate","nextPage":120},{"text":"Dig deeper","nextPage":121}] },
+    { "text": "Greed whispers.\nJust one more.", "bgImage": "images/greed.png", "choices": [{"text":"Proceed","nextPage":122}] },
+
+    { "text": "Data transfers clean.\nYou slip away.", "bgImage": "images/exfil.png", "choices": [{"text":"Disconnect","nextPage":123}] },
+    { "text": "You go too far.\nTripwire snaps.", "bgImage": "images/tripwire.png", "choices": [{"text":"Run","nextPage":124}] },
+
+    { "text": "Connections severed.\nSilence.", "bgImage": "images/disconnect_final.png", "choices": [{"text":"Reflect","nextPage":125}] },
+    { "text": "IPs logged.\nDoors closing.", "bgImage": "images/logged.png", "choices": [{"text":"Accept fate","nextPage":126}] },
+
+    { "text": "You sit alone.\nFiles weigh heavy.", "bgImage": "images/alone.png", "choices": [{"text":"Expose","nextPage":127},{"text":"Sell","nextPage":128}] },
+    { "text": "You wait.\nSirens arrive.", "bgImage": "images/arrest.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "The truth leaks.\nNames fall.", "bgImage": "images/expose.png", "choices": [{"text":"Disappear","nextPage":129}] },
+    { "text": "Crypto clears.\nHollow win.", "bgImage": "images/profit.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "No one knows you.\nThat was the goal.", "bgImage": "images/ghost.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "Something nags.\nWas it worth it?", "bgImage": "images/doubt_end.png", "choices": [{"text":"Restart","nextPage":0}] },
+
+    { "text": "Minutes blur together.\nTime feels hostile.", "bgImage": "images/time_blur.png", "choices":[{"text":"Stay focused","nextPage":113}] },
+    { "text": "Fans hum louder.\nOr maybe you imagine it.", "bgImage": "images/fans.png", "choices":[{"text":"Ignore it","nextPage":114}] },
+    { "text": "A log updates itself.\nYou didn’t touch it.", "bgImage": "images/log_shift.png", "choices":[{"text":"Check timestamp","nextPage":115}] },
+
+    { "text": "Clock desync detected.\nThat’s bad.", "bgImage": "images/clock_desync.png", "choices":[{"text":"Mask activity","nextPage":116},{"text":"Do nothing","nextPage":117}] },
+    { "text": "Noise drops slightly.\nBarely.", "bgImage": "images/noise_drop.png", "choices":[{"text":"Continue","nextPage":118}] },
+    { "text": "Alerts stack silently.\nYou feel watched.", "bgImage": "images/alerts.png", "choices":[{"text":"Abort","nextPage":0}] },
+
+    { "text": "Your hands shake.\nAdrenaline burns.", "bgImage": "images/shaking.png", "choices":[{"text":"Breathe","nextPage":119}] },
+    { "text": "Breathing helps.\nFocus narrows.", "bgImage": "images/focus.png", "choices":[{"text":"Move","nextPage":120}] },
+
+    { "text": "A shadow process runs.\nNot yours.", "bgImage": "images/shadow_process.png", "choices":[{"text":"Trace it","nextPage":121},{"text":"Ignore","nextPage":122}] },
+    { "text": "It traces back to you.\nLoop confirmed.", "bgImage": "images/loop.png", "choices":[{"text":"Disconnect","nextPage":123}] },
+    { "text": "Ignoring it feels wrong.\nBut safer.", "bgImage": "images/ignore_shadow.png", "choices":[{"text":"Proceed","nextPage":123}] },
+
+    { "text": "Your exit path still exists.\nFor now.", "bgImage": "images/exit_path.png", "choices":[{"text":"Prepare exit","nextPage":124}] },
+    { "text": "One last glance.\nNothing explodes.", "bgImage": "images/last_glance.png", "choices":[{"text":"Leave","nextPage":125}] },
+
+    { "text": "Connections sever cleanly.\nNo alarms.", "bgImage": "images/clean_disconnect.png", "choices":[{"text":"Wait","nextPage":126}] },
+    { "text": "Seconds pass.\nThen minutes.", "bgImage": "images/waiting.png", "choices":[{"text":"Power down","nextPage":127}] },
+
+    { "text": "Screens go dark.\nThe room exhales.", "bgImage": "images/screens_off.png", "choices":[{"text":"Stand up","nextPage":128}] },
+    { "text": "Your legs feel weak.\nYou made it.", "bgImage": "images/stand.png", "choices":[{"text":"Open door","nextPage":129}] },
+
+    { "text": "Hallway empty.\nLights flicker.", "bgImage": "images/hallway.png", "choices":[{"text":"Walk","nextPage":130}] },
+    { "text": "Each step feels loud.\nToo loud.", "bgImage": "images/steps.png", "choices":[{"text":"Keep going","nextPage":131}] },
+
+    { "text": "Exit sign glows.\nRed like an eye.", "bgImage": "images/exit_sign.png", "choices":[{"text":"Push door","nextPage":132}] },
+    { "text": "Cold air hits you.\nNight breathes.", "bgImage": "images/night_air.png", "choices":[{"text":"Look back","nextPage":133}] },
+
+    { "text": "Nothing follows.\nThat’s worse.", "bgImage": "images/look_back.png", "choices":[{"text":"Walk away","nextPage":134}] },
+    { "text": "The building stays lit.\nLike nothing happened.", "bgImage": "images/building.png", "choices":[{"text":"Disappear","nextPage":135}] },
+
+    { "text": "Crowds absorb you.\nAnonymity returns.", "bgImage": "images/crowd_absorb.png", "choices":[{"text":"Breathe","nextPage":136}] },
+    { "text": "Your phone stays silent.\nGood sign.", "bgImage": "images/phone_silent.png", "choices":[{"text":"Keep walking","nextPage":137}] },
+
+    { "text": "Neon reflects in puddles.\nCity indifferent.", "bgImage": "images/puddles.png", "choices":[{"text":"Stop","nextPage":138}] },
+    { "text": "You feel empty.\nNo triumph.", "bgImage": "images/empty.png", "choices":[{"text":"Accept it","nextPage":139}] },
+
+    { "text": "This was never glory.\nIt was survival.", "bgImage": "images/survival.png", "choices":[{"text":"End","nextPage":140}] },
+
+    { "text": "You power everything down.\nNo victory screen.", "bgImage": "images/power_off.png", "choices":[{"text":"Leave","nextPage":141}] },
+    { "text": "Outside, the city keeps moving.\nYou were never meant to stay.", "bgImage": "images/city_dawn.png", "choices":[] },
+
+
+    { "text": "You power everything down.\nNo victory screen.", "bgImage": "images/power_off.png", "choices": [ { "text": "Leave", "nextPage": 150 }]},
+    {"text": "Outside, the city keeps moving.\nYou were never meant to stay.", "bgImage": "images/city_dawn.png", "choices": [] }
+
+      ]
+    }

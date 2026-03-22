@@ -1,0 +1,1 @@
+source visualnovel/bin/activate

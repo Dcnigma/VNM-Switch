@@ -1,0 +1,227 @@
+{
+  "items": [
+    {
+      "id": "gold_coin",
+      "name": "Gold Coin",
+      "description": "It shines brightly."
+    },
+    {
+      "id": "gold_key",
+      "name": "Golden skull Key",
+      "description": "Looks like a fancy key."
+    },
+    {
+      "id": "rusty_key",
+      "name": "Rusty Key",
+      "description": "An old key covered in rust."
+    }
+  ],
+  "pages": [
+    {
+      "text": "Welcome to the story!\nPress A to continue...",
+      "bgImage": "images/Start.png",
+      "musicFile": "audio/background.ogg",
+      "musicFadeIn": 2.0,
+      "musicFadeOut": 1.5,
+      "stopMusic": false,
+      "soundEffects": [
+        {
+          "file": "audio/intro_bell.wav",
+          "delay": 0.2
+        }
+      ]
+    },
+    {
+      "text": "You find a fork in the road.\nWhich way do you go?",
+      "bgImage": "images/forkroad.png",
+      "stopMusic": true,
+      "soundEffects": [
+        {
+          "file": "audio/evil-cue.wav",
+          "delay": 0.5
+        }
+      ],
+      "choices": [
+        {
+          "text": "Left 1",
+          "nextPage": 2
+        },
+        {
+          "text": "Right 2",
+          "nextPage": 3
+        }
+      ]
+    },
+    {
+      "text": "You chose the left path.\nAdventure awaits!",
+      "bgImage": "images/Adventure.png",
+      "soundEffects": [
+        {
+          "file": "audio/footsteps.wav",
+          "delay": 1.0
+        }
+      ],
+      "choices": [
+        {
+          "text": "Go back?",
+          "nextPage": 1
+        },
+        {
+          "text": "Continue the path",
+          "nextPage": 6
+        }
+      ]
+    },
+    {
+      "text": "You chose the right path.\nDanger ahead!",
+      "bgImage": "images/darkroad.png",
+      "musicFile": "audio/background.ogg",
+      "musicFadeIn": 2.0,
+      "musicFadeOut": 1.5,
+      "stopMusic": false,
+      "soundEffects": [
+        {
+          "file": "audio/thunder.wav",
+          "delay": 0.0
+        },
+        {
+          "file": "audio/bizarre-noise.wav",
+          "delay": 6.0
+        }
+      ],
+      "choices": [
+        {
+          "text": "Investigate the noise",
+          "nextPage": 4
+        },
+        {
+          "text": "Go back?",
+          "nextPage": 1
+        }
+      ]
+    },
+    {
+      "text": "There is an angry mob!",
+      "bgImage": "images/angry_mob.png",
+      "soundEffects": [
+        {
+          "file": "audio/mob_angry.wav",
+          "delay": 0.5
+        }
+      ],
+      "choices": [
+        {
+          "text": "Fight?",
+          "nextPage": 5
+        },
+        {
+          "text": "Run away and go back?",
+          "nextPage": 1
+        }
+      ]
+    },
+    {
+      "text": "The angry mob beats you to a pulp!!!\nYou Died...",
+      "bgImage": "images/You_Died.png",
+      "soundEffects": [
+        {
+          "file": "audio/punch.wav",
+          "delay": 0.2
+        },
+        {
+          "file": "audio/fall.wav",
+          "delay": 1.5
+        }
+      ],
+      "choices": [
+        {
+          "text": "Start over?",
+          "nextPage": 0
+        }
+      ]
+    },
+    {
+      "text": "You walk through a peaceful field...",
+      "bgImage": "images/field.png",
+      "soundEffects": [
+        {
+          "file": "audio/birds.wav",
+          "delay": 0.5
+        }
+      ],
+      "choices": [
+        {
+          "text": "Pick up a shiny coin",
+          "nextPage": 7,
+          "itemForChoice": "gold_coin"
+        },
+        {
+          "text": "Return to the fork",
+          "nextPage": 1
+        },
+        {
+          "text": "Keep walking",
+          "nextPage": 7
+        }
+      ]
+    },
+    {
+      "text": "Your journey continues beyond the horizon...",
+      "bgImage": "images/horizon.png",
+      "soundEffects": [
+        {
+          "file": "audio/wind.wav",
+          "delay": 0.8
+        }
+      ],
+      "choices": [
+        {
+          "text": "Walk to the horizon",
+          "nextPage": 8
+        }
+      ]
+    },
+    {
+      "text": "You see a rusty key on the ground.",
+      "bgImage": "images/RustyKey.png",
+      "choices": [
+        {
+          "text": "Pick up the key",
+          "nextPage": 9,
+          "itemForChoice": "rusty_key"
+        },
+        {
+          "text": "Continue walking.",
+          "nextPage": 9
+        }
+      ]
+    },
+    {
+      "text": "You find a locked door.",
+      "bgImage": "images/closedoor.png",
+      "useItems": [
+        {
+          "item": "rusty_key",
+          "successText": "You use the rusty key. The door opens!",
+          "successSound": "audio/door_unlock.wav",
+          "nextPage": 10
+        },
+        {
+          "item": "gold_coin",
+          "failText": "You try to use the coin but nothing happens.",
+          "failSound": "audio/pop1.wav"
+        }
+      ]
+    },
+    {
+      "text": "The door opens! You made it inside.",
+      "bgImage": "images/Door.png",
+      "choices": [
+        {
+          "text": "Restart",
+          "nextPage": 0
+        }
+      ]
+    }
+  ]
+}

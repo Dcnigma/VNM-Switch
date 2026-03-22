@@ -1,0 +1,437 @@
+import sys, os, json
+from PyQt6.QtWidgets import (
+    QApplication, QWidget, QLabel, QLineEdit, QPushButton, QVBoxLayout, QHBoxLayout,
+    QListWidget, QTextEdit, QFileDialog, QScrollArea, QGroupBox, QFormLayout, QMessageBox,
+    QSpinBox, QDoubleSpinBox
+)
+from PyQt6.QtGui import QPixmap, QKeySequence, QAction
+from PyQt6.QtCore import Qt, QUrl
+from PyQt6.QtMultimedia import QSoundEffect, QMediaPlayer, QAudioOutput
+
+ROMFS_PATH = "romfs"
+STORY_JSON = os.path.join(ROMFS_PATH, "story.json")
+IMAGES_PATH = os.path.join(ROMFS_PATH, "images")
+AUDIO_PATH = os.path.join(ROMFS_PATH, "audio")
+
+
+class StoryEditor(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Story JSON Editor")
+        self.resize(1300, 800)
+        self.story_data = {}
+        self.current_page_index = 0
+
+        # Multimedia
+        self.music_player = QMediaPlayer()
+        self.music_audio = QAudioOutput()
+        self.music_player.setAudioOutput(self.music_audio)
+        self.music_audio.setVolume(0.5)
+
+        self.sound_effect = QSoundEffect()
+
+        self._build_ui()
+        self.load_json(STORY_JSON)
+
+    def _build_ui(self):
+        main_layout = QVBoxLayout(self)
+
+        # --- Toolbar ---
+        toolbar = QHBoxLayout()
+        for text, handler in [
+            ("Open JSON", self.open_json),
+            ("Save JSON", self.save_json),
+            ("Add Page", self.add_page),
+            ("Previous Page", self.prev_page),
+            ("Next Page", self.next_page)
+        ]:
+            btn = QPushButton(text)
+            btn.clicked.connect(handler)
+            toolbar.addWidget(btn)
+        main_layout.addLayout(toolbar)
+
+        # --- Content layout ---
+        content_layout = QHBoxLayout()
+        main_layout.addLayout(content_layout)
+
+        # --- Left panel ---
+        left_layout = QVBoxLayout()
+        content_layout.addLayout(left_layout, 1)
+
+        # Item list
+        left_layout.addWidget(QLabel("Items"))
+        self.items_list = QListWidget()
+        self.items_list.currentRowChanged.connect(self.load_item)
+        left_layout.addWidget(self.items_list)
+
+        # Item buttons
+        item_btns = QHBoxLayout()
+        for text, handler in [
+            ("Add Item", self.add_item),
+            ("Remove Item", self.remove_item)
+        ]:
+            btn = QPushButton(text)
+            btn.clicked.connect(handler)
+            item_btns.addWidget(btn)
+        left_layout.addLayout(item_btns)
+
+        # Item fields
+        item_form = QFormLayout()
+        self.item_id_edit = QLineEdit()
+        self.item_name_edit = QLineEdit()
+        self.item_desc_edit = QLineEdit()
+        item_form.addRow("ID:", self.item_id_edit)
+        item_form.addRow("Name:", self.item_name_edit)
+        item_form.addRow("Description:", self.item_desc_edit)
+        left_layout.addLayout(item_form)
+        for w in [self.item_id_edit, self.item_name_edit, self.item_desc_edit]:
+            w.textChanged.connect(self.update_item)
+
+        # Background preview
+        left_layout.addWidget(QLabel("Background Preview"))
+        self.bg_preview = QLabel("No image")
+        self.bg_preview.setFixedSize(320, 180)
+        self.bg_preview.setStyleSheet("border: 1px solid gray; background: #222; color: #aaa;")
+        self.bg_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        left_layout.addWidget(self.bg_preview)
+
+        self.page_label = QLabel("Page: 0 / 0")
+        left_layout.addWidget(self.page_label)
+
+        # --- Right editor ---
+        right_scroll = QScrollArea()
+        right_scroll.setWidgetResizable(True)
+        content_layout.addWidget(right_scroll, 2)
+        right_widget = QWidget()
+        right_layout = QVBoxLayout(right_widget)
+        right_scroll.setWidget(right_widget)
+
+        # Page text
+        right_layout.addWidget(QLabel("Page Text"))
+        self.text_edit = QTextEdit()
+        self.text_edit.setMaximumHeight(100)  # smaller height (≈4 lines)
+        self.text_edit.textChanged.connect(self.update_page_text)
+        right_layout.addWidget(self.text_edit)
+
+        # Background Image
+        img_layout = QHBoxLayout()
+        img_layout.addWidget(QLabel("🖼️ Background Image"))
+        self.bg_edit = QLineEdit()
+        self.bg_edit.textChanged.connect(self.update_page_bg)
+        img_layout.addWidget(self.bg_edit)
+        btn_browse_img = QPushButton("Browse")
+        btn_browse_img.clicked.connect(self.pick_image)
+        img_layout.addWidget(btn_browse_img)
+        right_layout.addLayout(img_layout)
+
+        # Background Music
+        music_layout = QHBoxLayout()
+        music_layout.addWidget(QLabel("🎵 Background Music"))
+        self.music_edit = QLineEdit()
+        self.music_edit.textChanged.connect(self.update_page_music)
+        music_layout.addWidget(self.music_edit)
+        btn_browse_music = QPushButton("Browse")
+        btn_browse_music.clicked.connect(self.pick_music_file)
+        btn_play_music = QPushButton("▶️ Play")
+        btn_play_music.clicked.connect(self.play_selected_music)
+        btn_stop_music = QPushButton("⏹ Stop")
+        btn_stop_music.clicked.connect(self.stop_music)
+        btn_remove_music = QPushButton("Remove")
+        btn_remove_music.clicked.connect(lambda: self.music_edit.setText(""))
+
+        for b in [btn_browse_music, btn_play_music, btn_stop_music, btn_remove_music]:
+            music_layout.addWidget(b)
+        right_layout.addLayout(music_layout)
+
+        # Sound Effects
+        se_header = QHBoxLayout()
+        se_header.addWidget(QLabel("🔊 Sound Effects"))
+        btn_add_se = QPushButton("Add Sound Effect")
+        btn_add_se.clicked.connect(lambda: self.add_sound_effect())
+        se_header.addWidget(btn_add_se)
+        right_layout.addLayout(se_header)
+        self.se_layout = QVBoxLayout()
+        right_layout.addLayout(self.se_layout)
+
+        # Choices
+        right_layout.addWidget(QLabel("Choices"))
+        self.choices_layout = QVBoxLayout()
+        right_layout.addLayout(self.choices_layout)
+        btn_add_choice = QPushButton("Add Choice")
+        btn_add_choice.clicked.connect(lambda: self.add_choice())
+        right_layout.addWidget(btn_add_choice)
+
+        # Use Items
+        right_layout.addWidget(QLabel("Use Items"))
+        self.useitems_layout = QVBoxLayout()
+        right_layout.addLayout(self.useitems_layout)
+        btn_add_useitem = QPushButton("Add Use Item")
+        btn_add_useitem.clicked.connect(lambda: self.add_use_item())
+        right_layout.addWidget(btn_add_useitem)
+
+        # Save shortcut
+        save_action = QAction(self)
+        save_action.setShortcut(QKeySequence.StandardKey.Save)
+        save_action.triggered.connect(self.save_json)
+        self.addAction(save_action)
+
+    # ---------- JSON ----------
+    def load_json(self, path):
+        if os.path.exists(path):
+            with open(path, "r") as f:
+                self.story_data = json.load(f)
+            self.current_page_index = 0
+            self.load_items()
+            if self.story_data.get("pages"):
+                self._load_page(0)
+
+    def save_json(self):
+        with open(STORY_JSON, "w") as f:
+            json.dump(self.story_data, f, indent=2)
+        QMessageBox.information(self, "Saved", f"Saved to {STORY_JSON}")
+
+    def open_json(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Open JSON", ROMFS_PATH, "JSON Files (*.json)")
+        if path:
+            self.load_json(path)
+
+    # ---------- Items ----------
+    def load_items(self):
+        self.items_list.clear()
+        for item in self.story_data.get("items", []):
+            self.items_list.addItem(f"{item.get('name','')} ({item.get('id','')})")
+
+    def load_item(self, index):
+        if index < 0 or index >= len(self.story_data.get("items", [])):
+            self.item_id_edit.clear(); self.item_name_edit.clear(); self.item_desc_edit.clear()
+            return
+        item = self.story_data["items"][index]
+        self.item_id_edit.setText(item.get("id",""))
+        self.item_name_edit.setText(item.get("name",""))
+        self.item_desc_edit.setText(item.get("description",""))
+
+    def update_item(self):
+        index = self.items_list.currentRow()
+        if index < 0 or index >= len(self.story_data.get("items", [])): return
+        item = self.story_data["items"][index]
+        item["id"] = self.item_id_edit.text()
+        item["name"] = self.item_name_edit.text()
+        item["description"] = self.item_desc_edit.text()
+        self.items_list.item(index).setText(f"{item['name']} ({item['id']})")
+
+    def add_item(self):
+        self.story_data.setdefault("items", []).append({"id":"","name":"","description":""})
+        self.load_items()
+        self.items_list.setCurrentRow(len(self.story_data["items"])-1)
+
+    def remove_item(self):
+        index = self.items_list.currentRow()
+        if index < 0: return
+        del self.story_data["items"][index]
+        self.load_items()
+
+    # ---------- Page handling ----------
+    def _load_page(self, index):
+        self.current_page_index = index
+        pages = self.story_data.get("pages", [])
+        if not pages: return
+        page = pages[index]
+        self.page_label.setText(f"Page: {index+1}/{len(pages)}")
+        self.text_edit.setPlainText(page.get("text",""))
+        self.bg_edit.setText(page.get("bgImage",""))
+        self.music_edit.setText(page.get("musicFile") or "")
+
+        # Background preview
+        img_path = os.path.join(IMAGES_PATH, os.path.basename(page.get("bgImage","")))
+        if os.path.exists(img_path):
+            pixmap = QPixmap(img_path).scaled(320, 180, Qt.AspectRatioMode.KeepAspectRatio)
+            self.bg_preview.setPixmap(pixmap)
+            self.bg_preview.setText("")
+        else:
+            self.bg_preview.setPixmap(QPixmap())
+            self.bg_preview.setText("No image")
+
+        # Clear and reload dynamic layouts
+        for layout, data_key, add_fn in [
+            (self.se_layout, "soundEffects", self.add_sound_effect),
+            (self.choices_layout, "choices", self.add_choice),
+            (self.useitems_layout, "useItems", self.add_use_item)
+        ]:
+            while layout.count():
+                item = layout.takeAt(0)
+                if item.widget(): item.widget().deleteLater()
+            for d in page.get(data_key, []):
+                add_fn(d)
+
+    def next_page(self):
+        if self.current_page_index + 1 < len(self.story_data.get("pages", [])):
+            self._load_page(self.current_page_index + 1)
+
+    def prev_page(self):
+        if self.current_page_index > 0:
+            self._load_page(self.current_page_index - 1)
+
+    def add_page(self):
+        new_page = {"text":"","bgImage":"","musicFile":None,"soundEffects":[],"choices":[],"useItems":[]}
+        self.story_data.setdefault("pages", []).append(new_page)
+        self._load_page(len(self.story_data["pages"])-1)
+
+    # ---------- Page updates ----------
+    def update_page_text(self):
+        self.story_data["pages"][self.current_page_index]["text"] = self.text_edit.toPlainText()
+
+    def update_page_bg(self):
+        self.story_data["pages"][self.current_page_index]["bgImage"] = self.bg_edit.text()
+        img_path = os.path.join(IMAGES_PATH, os.path.basename(self.bg_edit.text()))
+        if os.path.exists(img_path):
+            pixmap = QPixmap(img_path).scaled(320, 180, Qt.AspectRatioMode.KeepAspectRatio)
+            self.bg_preview.setPixmap(pixmap)
+            self.bg_preview.setText("")
+        else:
+            self.bg_preview.setPixmap(QPixmap())
+            self.bg_preview.setText("No image")
+
+    def update_page_music(self):
+        self.story_data["pages"][self.current_page_index]["musicFile"] = self.music_edit.text() or None
+
+    # ---------- Asset pickers ----------
+    def pick_image(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Select Image", IMAGES_PATH, "Images (*.png *.jpg *.jpeg)")
+        if path:
+            rel = os.path.relpath(path, ROMFS_PATH)
+            self.bg_edit.setText(rel)
+
+    def pick_music_file(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Select Music", AUDIO_PATH, "Audio Files (*.ogg *.mp3 *.wav)")
+        if path:
+            rel = os.path.relpath(path, ROMFS_PATH)
+            self.music_edit.setText(rel)
+
+    def play_selected_music(self):
+        path = os.path.join(ROMFS_PATH, self.music_edit.text())
+        if not os.path.exists(path):
+            QMessageBox.warning(self, "Missing File", f"Music file not found:\n{path}")
+            return
+        self.music_player.setSource(QUrl.fromLocalFile(path))
+        self.music_player.play()
+
+    def stop_music(self):
+        """Stop background music playback."""
+        if self.music_player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
+            self.music_player.stop()
+
+    # ---------- Dynamic sections ----------
+    def add_sound_effect(self, se=None):
+        if se is None: se = {"file":"","delay":0.0}
+        group = QGroupBox()
+        layout = QHBoxLayout(group)
+        file_edit = QLineEdit(se.get("file",""))
+        delay_edit = QDoubleSpinBox(); delay_edit.setValue(se.get("delay",0.0)); delay_edit.setDecimals(2)
+
+        btn_browse = QPushButton("Browse")
+        btn_browse.clicked.connect(lambda: self.pick_sound_file(file_edit))
+        btn_play = QPushButton("▶️")
+        btn_play.clicked.connect(lambda: self.test_sound(file_edit.text()))
+        btn_remove = QPushButton("Remove")
+        btn_remove.clicked.connect(lambda: group.deleteLater())
+
+        layout.addWidget(QLabel("File:")); layout.addWidget(file_edit)
+        layout.addWidget(btn_browse); layout.addWidget(btn_play)
+        layout.addWidget(QLabel("Delay:")); layout.addWidget(delay_edit)
+        layout.addWidget(btn_remove)
+        self.se_layout.addWidget(group)
+
+        def update_se():
+            page = self.story_data["pages"][self.current_page_index]
+            idx = self.se_layout.indexOf(group)
+            if idx >= 0:
+                page.setdefault("soundEffects", [])[idx] = {"file": file_edit.text(), "delay": delay_edit.value()}
+        file_edit.textChanged.connect(update_se)
+        delay_edit.valueChanged.connect(update_se)
+
+    def pick_sound_file(self, edit):
+        path, _ = QFileDialog.getOpenFileName(self, "Select Sound", AUDIO_PATH, "Audio Files (*.wav *.ogg *.mp3)")
+        if path:
+            rel = os.path.relpath(path, ROMFS_PATH)
+            edit.setText(rel)
+
+    def test_sound(self, rel_path):
+        path = os.path.join(ROMFS_PATH, rel_path)
+        if os.path.exists(path):
+            self.sound_effect.setSource(QUrl.fromLocalFile(path))
+            self.sound_effect.setVolume(0.7)
+            self.sound_effect.play()
+
+    def add_choice(self, choice=None):
+        if choice is None: choice = {"text":"","nextPage":0,"itemForChoice":""}
+        group = QGroupBox()
+        layout = QHBoxLayout(group)
+
+        # Fields
+        text_edit = QLineEdit(choice.get("text",""))
+        next_edit = QSpinBox(); next_edit.setValue(choice.get("nextPage",0))
+        item_edit = QLineEdit(choice.get("itemForChoice",""))
+
+        layout.addWidget(QLabel("Text:")); layout.addWidget(text_edit)
+        layout.addWidget(QLabel("Next:")); layout.addWidget(next_edit)
+        layout.addWidget(QLabel("Item:")); layout.addWidget(item_edit)
+        btn_remove = QPushButton("Remove"); layout.addWidget(btn_remove)
+        btn_remove.clicked.connect(lambda: group.deleteLater())
+
+        self.choices_layout.addWidget(group)
+
+        def update_choice():
+            page = self.story_data["pages"][self.current_page_index]
+            idx = self.choices_layout.indexOf(group)
+            if idx >= 0:
+                page.setdefault("choices", [])[idx] = {
+                    "text": text_edit.text(),
+                    "nextPage": next_edit.value(),
+                    "itemForChoice": item_edit.text() or None
+                }
+
+        text_edit.textChanged.connect(update_choice)
+        next_edit.valueChanged.connect(update_choice)
+        item_edit.textChanged.connect(update_choice)
+
+    def add_use_item(self, ui=None):
+        if ui is None: ui = {"item":"","successText":"","failText":"","nextPage":0}
+        group = QGroupBox()
+        layout = QHBoxLayout(group)
+        fields = {
+            "Item:": QLineEdit(ui.get("item","")),
+            "Success:": QLineEdit(ui.get("successText","")),
+            "Fail:": QLineEdit(ui.get("failText","")),
+        }
+        next_edit = QSpinBox(); next_edit.setValue(ui.get("nextPage",0))
+        for label, widget in fields.items():
+            layout.addWidget(QLabel(label)); layout.addWidget(widget)
+        layout.addWidget(QLabel("Next:")); layout.addWidget(next_edit)
+        btn_remove = QPushButton("Remove"); layout.addWidget(btn_remove)
+        btn_remove.clicked.connect(lambda: group.deleteLater())
+        self.useitems_layout.addWidget(group)
+
+        def update_ui():
+            page = self.story_data["pages"][self.current_page_index]
+            idx = self.useitems_layout.indexOf(group)
+            if idx >= 0:
+                page.setdefault("useItems", [])[idx] = {
+                    "item": fields["Item:"].text(),
+                    "successText": fields["Success:"].text(),
+                    "failText": fields["Fail:"].text(),
+                    "nextPage": next_edit.value()
+                }
+        for w in list(fields.values()) + [next_edit]:
+            if isinstance(w, QLineEdit): w.textChanged.connect(update_ui)
+            else: w.valueChanged.connect(update_ui)
+
+
+def main():
+    app = QApplication(sys.argv)
+    w = StoryEditor()
+    w.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
